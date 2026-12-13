@@ -4,7 +4,7 @@
 A solo-built, publicly writable job application demo. Anyone can add, edit, and delete records. Use sample data only; the README must warn users not to enter real personal data.
 
 ## Stack
-Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL via `@neondatabase/serverless` (no ORM), deployed to Vercel. Keep schema and seed SQL in `db/schema.sql` and `db/seed.sql`.
+Next.js App Router, TypeScript, Tailwind CSS, Supabase hosted PostgreSQL via `pg` (node-postgres; no ORM), deployed to Vercel. Read the pooled `DATABASE_URL` only on the server. Keep schema and seed SQL in `db/schema.sql` and `db/seed.sql`. Enable RLS on `applications` with no public policies; never use the Supabase anon key or client-side database access.
 
 ## Structure
 - `app/` — pages and server actions
@@ -32,4 +32,6 @@ Vitest tests are required for every feature. Cover validation, CRUD, status chan
 Validate on the server and reject invalid input: company and role are required and at most 100 characters; notes are at most 1000 characters; link is at most 500 characters and must use `http` or `https` when provided.
 
 ## Data safety
-Never commit `.env` files, database URLs, credentials, or other secrets. Use synthetic sample data only. Never enter real personal data or confidential application notes; the README must display this warning. The demo is public and writable, so anyone can change or delete its sample records. Use the reset demo data script to restore the seed.
+Never commit `.env` files, database URLs, credentials, or other secrets. `DATABASE_URL` belongs only in gitignored `.env.local` and Vercel environment settings; read it only on the server. Use synthetic sample data only. Never enter real personal data or confidential application notes; the README must display this warning. The demo is public and writable, so anyone can change or delete its sample records. Use the reset demo data script to restore the seed.
+
+
