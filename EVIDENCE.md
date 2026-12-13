@@ -37,6 +37,7 @@ Repository: https://github.com/fathima-sahana-kp/Job-Application-Tracker
 
 **Proof:** commit e49549d
 
+**Plan change (2026-12-13):** I decided not to use Neon and switched the database to Supabase (hosted PostgreSQL) with the pg driver, server-only DATABASE_URL, and RLS enabled with no public policies. Prompt: asked Codex to update only AGENTS.md and docs/PLAN.md. Commit: f983bec
 ## Stage 3: Build
 
 ## Stage 4: Test
