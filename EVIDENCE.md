@@ -2,20 +2,19 @@
 
 Solo project for the Build with Codex one-month challenge.
 Workshop date: 2026-12-04. Project started: 2026-12-13.
-Repository: https://github.com/fathima-sahana-kp/job-application-tracker
+Repository: https://github.com/fathima-sahana-kp/Job-Application-Tracker
 
 ## Summary
 | # | Stage | Date | Model | Reasoning effort | Proof |
 |---|-------|------|-------|------------------|-------|
 | 1 | Understand | 2026-12-13 | FILL | FILL | read-only chat, no files created |
-| 2 | Plan | 2026-12-13 | FILL | FILL | commit HASH |
+| 2 | Plan | 2026-12-13 | 6 Luna (verify) | Medium (verify) | commit e49549d |
 | 3 | Build | | | | |
 | 4 | Test | | | | |
 | 5 | Review | | | | |
 | 6 | Document | | | | |
 | 7 | Ship | | | | |
 | 8 | Automate | | | | |
-
 
 ## Stage 1: Understand
 
@@ -28,11 +27,15 @@ Repository: https://github.com/fathima-sahana-kp/job-application-tracker
 
 ## Stage 2: Plan
 
-**Prompt:** asked Codex to create only AGENTS.md and docs/PLAN.md, with no application code.
+**Prompt 1:** asked Codex to create only AGENTS.md and docs/PLAN.md, with no application code.
 
 **Codex produced:** AGENTS.md and docs/PLAN.md.
 
-**What I reviewed and changed:** the first plan left the public write policy undecided and listed two possible database drivers. I decided the demo is writable with sample data only, chose @neondatabase/serverless with plain SQL files (no ORM), chose Vitest, and added server-side length limits and URL validation. Then I asked Codex to update both files.
+**What I reviewed and changed:** the first plan left the public write policy undecided and listed two possible database drivers. I decided the demo is writable with sample data only, chose @neondatabase/serverless with plain SQL files (no ORM), chose Vitest, and added server-side length limits and URL validation.
+
+**Prompt 2:** asked Codex to update only AGENTS.md and docs/PLAN.md with those decisions, plus a reset-demo-data script. Codex edited only those two files.
+
+**Proof:** commit e49549d
 
 ## Stage 3: Build
 
